@@ -20,7 +20,7 @@
                         </div>
                     @endif
 
-                    <form action="{{ route('clientes.store') }}" method="POST">
+                    <form action="{{ route('clientes.store') }}" method="POST" enctype="multipart/form-data">
                         @csrf
 
                         <div class="form-group mb-3">
@@ -63,6 +63,14 @@
                             @enderror
                         </div>
 
+                        <div class="form-group mb-3">
+                            <label for="foto">Foto del cliente</label>
+                            <input type="file" class="form-control @error('foto') is-invalid @enderror" id="foto" name="foto" accept="image/*">
+                            @error('foto')
+                                <span class="invalid-feedback">{{ $message }}</span>
+                            @enderror
+                        </div>
+
                         <div class="form-group">
                             <button type="submit" class="btn btn-primary">Crear Cliente</button>
                             <a href="{{ route('clientes.index') }}" class="btn btn-secondary">Cancelar</a>
@@ -96,11 +104,13 @@
                                         <td>{{ $cliente->telefono }}</td>
                                         <td>
                                             <a href="{{ route('clientes.edit', $cliente->id) }}" class="btn btn-sm btn-warning">Editar</a>
-                                            <form action="{{ route('clientes.destroy', $cliente->id) }}" method="POST" style="display:inline;">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('¿Está seguro de que desea eliminar este cliente?')">Borrar</button>
-                                            </form>
+                                            @if(auth()->user()?->isAdmin())
+                                                <form action="{{ route('clientes.destroy', $cliente->id) }}" method="POST" style="display:inline;">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('¿Está seguro de que desea eliminar este cliente?')">Borrar</button>
+                                                </form>
+                                            @endif
                                         </td>
                                     </tr>
                                 @endforeach

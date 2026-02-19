@@ -1,123 +1,106 @@
 # laravelProyect
 
-## Descripción del proyecto
-Aplicación web desarrollada con Laravel para gestionar clientes, empleados, inventario y productos.
+## Descripción
+Aplicación web en Laravel para gestionar:
 
-## Requisitos para ejecutarlo
+- Clientes
+- Productos
+- Empleados
+- Inventario
+
+## Estado actual (Segunda entrega)
+Se incorporaron las siguientes funcionalidades:
+
+### 1) Plugin externo: DataTables
+- Se habilitó DataTables en las vistas index para búsqueda, ordenamiento y mejor navegación visual.
+
+### 2) Paginación en index
+- Los listados principales usan paginación desde backend (Laravel paginate).
+- La paginación se muestra con estilo Bootstrap y centrada para mejorar presentación.
+
+### 3) Subida de imágenes
+- Clientes: carga de foto.
+- Productos: carga de foto.
+- Se guarda en disco public y se visualiza en index/show/edit.
+
+### 4) Subida y gestión de archivos
+- Productos: carga de ficha técnica en PDF.
+- Se permite reemplazo del archivo y eliminación física al borrar el producto.
+
+### 5) Roles y permisos
+- Roles disponibles:
+	- admin
+	- usuario
+- Registro de usuarios nuevos: rol usuario por defecto.
+- Las rutas de eliminación (DELETE) están protegidas con middleware admin.
+- En las vistas, el botón Eliminar solo se muestra para usuarios admin.
+
+## Requisitos
 - PHP 8.1 o superior
 - Composer
-- Node.js (16+) y NPM o Yarn
+- Node.js 16+ y NPM
 - MySQL o MariaDB
-- Servidor local (XAMPP, WAMP) o entorno equivalente
-- Extensiones PHP: `pdo`, `mbstring`, `openssl`, `tokenizer`, `xml`, `ctype`, `json`, `bcmath`, `fileinfo`
+- XAMPP/WAMP/Laragon o equivalente
 
-## Pasos básicos de instalación
-1. Clona el repositorio:
+## Instalación
+1. Clonar repositorio
 
-```
+```bash
 git clone <repo-url>
 cd laravelProyect
 ```
 
-2. Instala dependencias PHP:
+2. Instalar dependencias y preparar entorno
 
-```
+```bash
 composer install
 cp .env.example .env
-```
-
-3. Configura el archivo `.env` (datos de base de datos) y genera la clave de la aplicación:
-
-```
 php artisan key:generate
 ```
 
-4. Ejecuta migraciones y seeders (si procede):
+3. Configurar base de datos en .env
 
-```
+4. Ejecutar migraciones y seeders
+
+```bash
 php artisan migrate
 php artisan db:seed
 ```
 
-5. Instala dependencias JS y compila assets:
+5. Crear enlace simbólico para archivos subidos
 
+```bash
+php artisan storage:link
 ```
+
+6. Instalar frontend y compilar assets
+
+```bash
 npm install
 npm run dev
 ```
 
-6. Levanta el servidor de desarrollo:
+7. Ejecutar aplicación
 
-```
+```bash
 php artisan serve
 ```
 
-Nota: con XAMPP pon el `DocumentRoot` en la carpeta `public`.
+> Si usas XAMPP con Apache, apunta el DocumentRoot a la carpeta public.
 
-## Usuario y contraseña de prueba (si procede)
-- Usuario: `admin@example.com`
-- Contraseña: `password`
+## Usuario de prueba
+Si ejecutas php artisan db:seed, se crea:
 
-Si los seeders del proyecto crean un usuario de prueba, ejecuta `php artisan db:seed`. Si no, crea el usuario manualmente.
+- Email: test@example.com
+- Rol: admin
 
----
+## Estructura funcional principal
+- Módulo Clientes: CRUD + foto + paginación + DataTables
+- Módulo Productos: CRUD + foto + PDF + paginación + DataTables
+- Módulo Empleados: CRUD + paginación + DataTables
+- Módulo Inventario: CRUD + paginación + DataTables
 
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
-
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
-
-## About Laravel
-
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
-
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-## Laravel Sponsors
-
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
-
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Notas
+- Los archivos se almacenan en storage/app/public.
+- Se acceden públicamente desde /storage gracias a storage:link.
+- El control de permisos de eliminación se aplica tanto en backend como en frontend.

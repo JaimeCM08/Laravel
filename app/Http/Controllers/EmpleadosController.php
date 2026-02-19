@@ -9,7 +9,7 @@ class EmpleadosController extends Controller
 {
     public function index()
     {
-        $empleados = Empleado::all();
+        $empleados = Empleado::orderByDesc('id')->paginate(10);
         return view('Empleados.index', compact('empleados'));
     }
 

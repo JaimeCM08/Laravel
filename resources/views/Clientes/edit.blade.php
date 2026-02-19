@@ -8,7 +8,7 @@
                 <div class="card-header">Editar Cliente</div>
 
                 <div class="card-body">
-                    <form action="{{ route('clientes.update', $cliente->id) }}" method="POST">
+                    <form action="{{ route('clientes.update', $cliente->id) }}" method="POST" enctype="multipart/form-data">
                         @csrf
                         @method('PUT')
 
@@ -50,6 +50,19 @@
                             @error('direccion')
                                 <span class="invalid-feedback">{{ $message }}</span>
                             @enderror
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label for="foto">Foto del cliente</label>
+                            <input type="file" class="form-control @error('foto') is-invalid @enderror" id="foto" name="foto" accept="image/*">
+                            @error('foto')
+                                <span class="invalid-feedback">{{ $message }}</span>
+                            @enderror
+                            @if($cliente->foto)
+                                <div class="mt-2">
+                                    <img src="{{ asset('storage/' . $cliente->foto) }}" alt="Foto actual" style="width: 80px; height: 80px; object-fit: cover; border-radius: 50%;">
+                                </div>
+                            @endif
                         </div>
 
                         <div class="mt-3">

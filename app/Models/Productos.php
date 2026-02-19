@@ -13,6 +13,8 @@ class Productos extends Model
         'descripcion',
         'precio',
         'stock',
+        'foto',
+        'ficha_pdf',
     ];
 
     public $timestamps = true;

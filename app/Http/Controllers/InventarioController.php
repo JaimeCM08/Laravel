@@ -9,7 +9,7 @@ class InventarioController extends Controller
 {
     public function index()
     {
-        $items = Inventario::all();
+        $items = Inventario::orderByDesc('id')->paginate(10);
         return view('Inventario.index', compact('items'));
     }
 

@@ -8,6 +8,17 @@
                 <div class="card-header">Detalles del Cliente</div>
 
                 <div class="card-body">
+                    <div class="form-group mb-3">
+                        <label>Foto:</label>
+                        <div>
+                            @if($cliente->foto)
+                                <img src="{{ asset('storage/' . $cliente->foto) }}" alt="Foto del cliente" style="width: 120px; height: 120px; object-fit: cover; border-radius: 50%;">
+                            @else
+                                <p class="form-control-plaintext">Sin foto</p>
+                            @endif
+                        </div>
+                    </div>
+
                     <div class="form-group">
                         <label for="nombre">Nombre:</label>
                         <p class="form-control-plaintext">{{ $cliente->nombre }}</p>
